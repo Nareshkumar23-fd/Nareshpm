@@ -1,0 +1,591 @@
+@import url('https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+/* ================================================================
+   THEME DESIGN TOKENS — Light Mode (default)
+   ================================================================ */
+:root {
+  /* ── Backgrounds ── */
+  --bg-base:          #ffffff;
+  --bg-subtle:        #f5f3ff;
+  --bg-muted:         #f0eeff;
+  --bg-card:          #ffffff;
+  --bg-overlay:       rgba(255, 255, 255, 0.90);
+
+  /* ── Borders ── */
+  --border-default:   #e4daff;
+  --border-muted:     #ede9fe;
+  --border-strong:    #c4b5fd;
+
+  /* ── Text ── */
+  --text-primary:     #1e0a3c;
+  --text-secondary:   #4b2a8a;
+  --text-muted:       #6b5b8e;
+  --text-dim:         #a899c0;
+  --text-inverse:     #ffffff;
+
+  /* ── Brand / Accent ── */
+  --color-primary:    #7c3aed;
+  --color-accent:     #9333ea;
+  --color-highlight:  #a855f7;
+  --color-primary-10: rgba(124, 58, 237, 0.10);
+  --color-primary-20: rgba(124, 58, 237, 0.20);
+
+  /* ── Sidebar & Panel ── */
+  --sidebar-bg:       #ffffff;
+  --sidebar-border:   #ede9fe;
+  --sidebar-text:     #1e0a3c;
+  --sidebar-icon:     #7c3aed;
+  --sidebar-hover-bg: rgba(124, 58, 237, 0.08);
+  --sidebar-active-bg:#7c3aed;
+  --sidebar-active-text: #ffffff;
+
+  /* ── Navbar (Panel) ── */
+  --panel-nav-bg:     #ffffff;
+  --panel-nav-text:   #1e0a3c;
+  --panel-nav-shadow: 0 1px 8px rgba(124, 58, 237, 0.08);
+
+  /* ── Content area ── */
+  --content-bg:       #f5f3ff;
+  --content-card-bg:  #ffffff;
+  --content-card-border: #e4daff;
+  --content-card-shadow: 0 2px 12px rgba(124, 58, 237, 0.06);
+
+  /* ── Chart tooltip ── */
+  --tooltip-bg:       #ffffff;
+  --tooltip-border:   #e4daff;
+
+  /* ── Form inputs ── */
+  --input-bg:         #f9f7ff;
+  --input-border:     #d8b4fe;
+  --input-text:       #1e0a3c;
+  --input-placeholder:#a899c0;
+  --input-focus:      #7c3aed;
+
+  /* ── Logo text ── */
+  --logo-brand-text:  #000000;
+
+  /* ── Drawer ── */
+  --drawer-bg:        rgba(255, 255, 255, 0.98);
+
+  /* ── Section backgrounds ── */
+  --section-bg:       #ffffff;
+  --section-alt-bg:   #f9f7ff;
+  --section-text-h:   #1e0a3c;
+  --section-text-p:   #6b5b8e;
+  --section-card-bg:  rgba(255, 255, 255, 0.80);
+  --section-card-hover: rgba(255, 255, 255, 0.95);
+  --section-grid-color: rgba(124, 58, 237, 0.08);
+
+  /* ── Antd overrides — light ── */
+  --antd-bg:          #ffffff;
+  --antd-bg-header:   #faf8ff;
+  --antd-border:      #e4daff;
+  --antd-text:        #1e0a3c;
+  --antd-text-muted:  #6b5b8e;
+  --antd-row-hover:   rgba(124, 58, 237, 0.04);
+  --antd-row-odd:     #fdfcff;
+  --antd-modal-bg:    #ffffff;
+  --antd-input-bg:    #f9f7ff;
+  --antd-select-bg:   #f9f7ff;
+}
+
+/* ================================================================
+   THEME DESIGN TOKENS — Dark Mode
+   ================================================================ */
+.dark {
+  /* ── Backgrounds ── */
+  --bg-base:          #0f0f14;
+  --bg-subtle:        #13111c;
+  --bg-muted:         #18162a;
+  --bg-card:          #1a1728;
+  --bg-overlay:       rgba(15, 15, 20, 0.92);
+
+  /* ── Borders ── */
+  --border-default:   rgba(124, 58, 237, 0.22);
+  --border-muted:     rgba(124, 58, 237, 0.14);
+  --border-strong:    rgba(124, 58, 237, 0.40);
+
+  /* ── Text ── */
+  --text-primary:     #f0eeff;
+  --text-secondary:   #c4b5fd;
+  --text-muted:       #9d8ec4;
+  --text-dim:         #6d5fa0;
+  --text-inverse:     #0f0f14;
+
+  /* ── Brand / Accent ── */
+  --color-primary:    #a78bfa;
+  --color-accent:     #c084fc;
+  --color-highlight:  #d8b4fe;
+  --color-primary-10: rgba(167, 139, 250, 0.12);
+  --color-primary-20: rgba(167, 139, 250, 0.22);
+
+  /* ── Sidebar & Panel ── */
+  --sidebar-bg:       #13111c;
+  --sidebar-border:   rgba(124, 58, 237, 0.18);
+  --sidebar-text:     #f0eeff;
+  --sidebar-icon:     #a78bfa;
+  --sidebar-hover-bg: rgba(167, 139, 250, 0.10);
+  --sidebar-active-bg:#7c3aed;
+  --sidebar-active-text: #ffffff;
+
+  /* ── Navbar (Panel) ── */
+  --panel-nav-bg:     #13111c;
+  --panel-nav-text:   #f0eeff;
+  --panel-nav-shadow: 0 1px 8px rgba(0, 0, 0, 0.40);
+
+  /* ── Content area ── */
+  --content-bg:       #0f0f14;
+  --content-card-bg:  #1a1728;
+  --content-card-border: rgba(124, 58, 237, 0.20);
+  --content-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.40);
+
+  /* ── Chart tooltip ── */
+  --tooltip-bg:       #1a1728;
+  --tooltip-border:   rgba(124, 58, 237, 0.30);
+
+  /* ── Form inputs ── */
+  --input-bg:         #1e1b2e;
+  --input-border:     rgba(124, 58, 237, 0.30);
+  --input-text:       #f0eeff;
+  --input-placeholder:#6d5fa0;
+  --input-focus:      #a78bfa;
+
+  /* ── Logo text ── */
+  --logo-brand-text:  #f0eeff;
+
+  /* ── Drawer ── */
+  --drawer-bg:        rgba(19, 17, 28, 0.98);
+
+  /* ── Section backgrounds ── */
+  --section-bg:       #0f0f14;
+  --section-alt-bg:   #13111c;
+  --section-text-h:   #f0eeff;
+  --section-text-p:   #9d8ec4;
+  --section-card-bg:  rgba(255, 255, 255, 0.04);
+  --section-card-hover: rgba(255, 255, 255, 0.07);
+  --section-grid-color: rgba(124, 58, 237, 0.12);
+
+  /* ── Antd overrides — dark ── */
+  --antd-bg:          #1a1728;
+  --antd-bg-header:   #211e35;
+  --antd-border:      rgba(124, 58, 237, 0.18);
+  --antd-text:        #f0eeff;
+  --antd-text-muted:  #9d8ec4;
+  --antd-row-hover:   rgba(167, 139, 250, 0.07);
+  --antd-row-odd:     #1e1b2e;
+  --antd-modal-bg:    #1a1728;
+  --antd-input-bg:    #211e35;
+  --antd-select-bg:   #211e35;
+}
+
+/* ================================================================
+   GLOBAL BASE STYLES
+   ================================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Corben", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+div, p, ul, li, a {
+  font-family: "Outfit", sans-serif;
+}
+
+/* ================================================================
+   MARQUEE ANIMATION
+   ================================================================ */
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 18s linear infinite;
+}
+
+/* ================================================================
+   NAVBAR — RESPONSIVE UTILITIES
+   ================================================================ */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .nav-menu { display: none; }
+}
+@media (min-width: 901px) {
+  .nav-menu { display: flex; }
+}
+
+.mobile-menu-btn { display: none; }
+@media (max-width: 900px) {
+  .mobile-menu-btn { display: block; }
+}
+@media (min-width: 901px) {
+  .mobile-menu-btn { display: none; }
+}
+
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+@media (max-width: 900px) {
+  .desktop-actions { display: none; }
+}
+
+/* ================================================================
+   DRAWER MENU ITEMS
+   ================================================================ */
+.menu-drawer {
+  color: #8B5CF6;
+}
+
+/* ================================================================
+   PANEL — ANT DESIGN MENU OVERRIDES (theme-aware)
+   ================================================================ */
+.custom-menu .ant-menu-item {
+  font-weight: 600;
+  color: var(--sidebar-text) !important;
+  background: transparent !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.custom-menu.ant-menu {
+  background: transparent !important;
+}
+.custom-menu .ant-menu-item .anticon {
+  color: var(--sidebar-icon) !important;
+}
+.custom-menu .ant-menu-item:hover {
+  background-color: var(--sidebar-hover-bg) !important;
+  color: var(--color-primary) !important;
+}
+.custom-menu .ant-menu-item:hover .anticon {
+  color: var(--color-primary) !important;
+}
+.custom-menu .ant-menu-item-selected {
+  background-color: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-active-text) !important;
+  border-radius: 8px;
+}
+.custom-menu .ant-menu-item-selected .anticon {
+  color: var(--sidebar-active-text) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE TABLE OVERRIDES
+   ================================================================ */
+
+/* ─── Table wrapper ─── */
+.dark .ant-table-wrapper,
+.dark .ant-table {
+  background: var(--antd-bg) !important;
+  color: var(--antd-text) !important;
+}
+
+/* ─── Table header ─── */
+.dark .ant-table-thead > tr > th,
+.dark .ant-table-thead > tr > td {
+  background: var(--antd-bg-header) !important;
+  color: var(--antd-text) !important;
+  border-bottom: 1px solid var(--antd-border) !important;
+  font-weight: 700;
+}
+
+/* ─── Table body rows ─── */
+.dark .ant-table-tbody > tr > td {
+  background: var(--antd-bg) !important;
+  color: var(--antd-text) !important;
+  border-bottom: 1px solid var(--antd-border) !important;
+}
+
+.dark .ant-table-tbody > tr:nth-child(odd) > td {
+  background: var(--antd-row-odd) !important;
+}
+
+.dark .ant-table-tbody > tr:hover > td {
+  background: var(--antd-row-hover) !important;
+}
+
+/* ─── Table pagination ─── */
+.dark .ant-pagination .ant-pagination-item,
+.dark .ant-pagination .ant-pagination-prev,
+.dark .ant-pagination .ant-pagination-next,
+.dark .ant-pagination .ant-pagination-jump-prev,
+.dark .ant-pagination .ant-pagination-jump-next {
+  background: var(--antd-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-pagination .ant-pagination-item-active {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+.dark .ant-pagination .ant-pagination-item-active a {
+  color: #fff !important;
+}
+.dark .ant-pagination .ant-pagination-item a,
+.dark .ant-pagination .ant-pagination-prev button,
+.dark .ant-pagination .ant-pagination-next button {
+  color: var(--antd-text) !important;
+}
+
+/* ─── Table sort icons ─── */
+.dark .ant-table-column-sorter {
+  color: var(--antd-text-muted) !important;
+}
+.dark .ant-table-column-sorter-up.active,
+.dark .ant-table-column-sorter-down.active {
+  color: var(--color-primary) !important;
+}
+
+/* ─── Table filter icon ─── */
+.dark .ant-table-filter-trigger {
+  color: var(--antd-text-muted) !important;
+}
+
+/* ─── Empty state ─── */
+.dark .ant-empty-description {
+  color: var(--antd-text-muted) !important;
+}
+
+/* ─── Table loading spinner ─── */
+.dark .ant-spin-dot-item {
+  background-color: var(--color-primary) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE CARD OVERRIDES
+   ================================================================ */
+.dark .ant-card {
+  background: var(--antd-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-card-head {
+  background: var(--antd-bg-header) !important;
+  border-bottom: 1px solid var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-card-body {
+  color: var(--antd-text) !important;
+}
+.dark .ant-card h4,
+.dark .ant-card h2,
+.dark .ant-card h3 {
+  color: var(--antd-text) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE MODAL OVERRIDES
+   ================================================================ */
+.dark .ant-modal-content {
+  background: var(--antd-modal-bg) !important;
+  border: 1px solid var(--antd-border);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6) !important;
+}
+.dark .ant-modal-header {
+  background: var(--antd-modal-bg) !important;
+  border-bottom: 1px solid var(--antd-border) !important;
+}
+.dark .ant-modal-title {
+  color: var(--antd-text) !important;
+}
+.dark .ant-modal-close {
+  color: var(--antd-text-muted) !important;
+}
+.dark .ant-modal-close:hover {
+  color: var(--antd-text) !important;
+  background: var(--color-primary-10) !important;
+}
+.dark .ant-modal-footer {
+  border-top: 1px solid var(--antd-border) !important;
+  background: var(--antd-modal-bg) !important;
+}
+/* Cancel button in modal */
+.dark .ant-btn-default {
+  background: var(--antd-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-btn-default:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE INPUT / FORM OVERRIDES
+   ================================================================ */
+.dark .ant-input,
+.dark .ant-input-affix-wrapper,
+.dark .ant-input-number,
+.dark .ant-input-number-input,
+.dark .ant-input-password {
+  background: var(--antd-input-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-input::placeholder,
+.dark .ant-input-number-input::placeholder {
+  color: var(--input-placeholder) !important;
+}
+.dark .ant-input:focus,
+.dark .ant-input-affix-wrapper:focus,
+.dark .ant-input-affix-wrapper-focused,
+.dark .ant-input-number:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.20) !important;
+}
+.dark .ant-form-item-label > label {
+  color: var(--antd-text) !important;
+}
+.dark .ant-form-item-explain-error {
+  color: #f87171 !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE SELECT OVERRIDES
+   ================================================================ */
+.dark .ant-select-selector {
+  background: var(--antd-select-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+.dark .ant-select-selection-placeholder {
+  color: var(--input-placeholder) !important;
+}
+.dark .ant-select-arrow {
+  color: var(--antd-text-muted) !important;
+}
+.dark .ant-select-dropdown {
+  background: var(--antd-modal-bg) !important;
+  border: 1px solid var(--antd-border) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+.dark .ant-select-item {
+  color: var(--antd-text) !important;
+  background: transparent !important;
+}
+.dark .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: var(--color-primary-10) !important;
+}
+.dark .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: var(--color-primary-20) !important;
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE UPLOAD OVERRIDES
+   ================================================================ */
+.dark .ant-upload-list {
+  color: var(--antd-text) !important;
+}
+.dark .ant-upload.ant-upload-select {
+  background: var(--antd-input-bg) !important;
+  border-color: var(--antd-border) !important;
+  color: var(--antd-text) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE POPCONFIRM / TOOLTIP OVERRIDES
+   ================================================================ */
+.dark .ant-popover-inner {
+  background: var(--antd-modal-bg) !important;
+  border: 1px solid var(--antd-border) !important;
+}
+.dark .ant-popover-inner-content,
+.dark .ant-popover-message-title {
+  color: var(--antd-text) !important;
+}
+.dark .ant-popover-arrow-content::before {
+  background: var(--antd-modal-bg) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE BADGE OVERRIDES
+   ================================================================ */
+.dark .ant-badge-count {
+  box-shadow: 0 0 0 2px var(--antd-bg) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE DRAWER OVERRIDES
+   ================================================================ */
+.dark .ant-drawer-content {
+  background: var(--drawer-bg) !important;
+}
+.dark .ant-drawer-header {
+  background: var(--drawer-bg) !important;
+  border-bottom: 1px solid var(--antd-border) !important;
+}
+.dark .ant-drawer-title {
+  color: var(--antd-text) !important;
+}
+
+/* ================================================================
+   ANT DESIGN — DARK MODE SPIN OVERRIDES
+   ================================================================ */
+.dark .ant-spin-dot-item {
+  background-color: var(--color-primary) !important;
+}
+.dark .ant-spin-text {
+  color: var(--antd-text-muted) !important;
+}
+
+/* ================================================================
+   WEBSITE SECTIONS — THEME UTILITIES
+   ================================================================ */
+.section-base {
+  background-color: var(--section-bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease;
+}
+
+.section-heading {
+  color: var(--section-text-h);
+}
+
+.section-subtext {
+  color: var(--section-text-p);
+}
+
+.section-card {
+  background: var(--section-card-bg);
+  border: 1px solid var(--border-default);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-card:hover {
+  background: var(--section-card-hover);
+  box-shadow: 0 0 32px rgba(124, 58, 237, 0.18);
+}
+
+.grid-dot-pattern {
+  background-image: radial-gradient(circle, var(--section-grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ================================================================
+   SMOOTH THEME TRANSITION — all elements
+   ================================================================ */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
