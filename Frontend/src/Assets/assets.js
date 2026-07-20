@@ -8,6 +8,7 @@ import chat from "../Assets/chat.png"
 
 export const assets = {
     nareshpm,
+    
     npm,
     resume,
     spicyfriedchiken,
