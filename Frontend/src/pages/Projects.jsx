@@ -11,101 +11,85 @@ import {
 import { assets } from "../Assets/assets";
 
 const projects = [
-
-
-
-
   {
     title: "Naresh Music Instruments Store",
-    type: "Ecommerce site",
-    desc: "user can order the music instruments in online using Razorpay",
+    type: "MERN E-Commerce Application",
+    desc: "A full-stack e-commerce platform that enables users to browse, purchase, and securely pay for musical instruments online using Razorpay.",
     points: [
-      "Create / Read / Update / Delete operations",
-      "REST API architecture",
-      "MongoDB database integration",
+      "Developed complete product and order management functionality.",
+      "Integrated secure online payments using Razorpay.",
+      "Built RESTful APIs with MongoDB for efficient data management.",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/Nareshkumar23-fd/MERN-ThinkBoard",
     link: "https://nareshmusicinstruments.vercel.app/",
     img: assets.nareshmusicstore,
   },
 
   {
-    title: "Spicy Fried Chicken Landing Page",
-    type: "Frontend UI",
-    desc: "Modern responsive restaurant landing page built using pure HTML & CSS with mobile-first design.",
+    title: "Spicy Fried Chicken",
+    type: "Responsive Landing Page",
+    desc: "A modern restaurant landing page designed with a mobile-first approach, delivering an engaging and responsive user experience.",
     points: [
-      "Responsive mobile-first design",
-      "Clean UI layout with modern spacing",
-      "SEO friendly structure",
+      "Built a fully responsive layout using HTML and CSS.",
+      "Designed a clean and visually appealing user interface.",
+      "Optimized page structure for accessibility and performance.",
     ],
     tech: ["HTML", "CSS"],
-    github: "https://github.com/Nareshkumar23-fd/Spicy-Fried-Chicken",
     link: "https://spicyfriedchicken.vercel.app/",
-    img:  assets.spicyfriedchiken,
+    img: assets.spicyfriedchiken,
   },
-
-
-
-
-
-
 
   {
     title: "Forever",
-    type: "Ecommerce Site",
-    desc: "user can order clothes for both men and women in online using razorpay",
+    type: "MERN E-Commerce Platform",
+    desc: "A complete online clothing store that allows users to explore products, manage carts, and complete purchases with secure payments.",
     points: [
-      "Cart management system",
-      "Product listing module",
-      "State management implementation",
+      "Implemented product catalog and shopping cart features.",
+      "Managed application state efficiently using Redux.",
+      "Integrated backend services for seamless user interactions.",
     ],
     tech: ["React", "Redux", "Node.js", "MongoDB"],
-    github: "https://github.com/Nareshkumar23-fd/Ecommerce-Cart-Site",
     link: "https://forevercollections.vercel.app/",
     img: assets.forever,
   },
 
-
-
   {
     title: "MERN Chat Application",
-    type: "Realtime Web App",
-    desc: "Real-time chat application using Socket.io for instant messaging and communication.",
+    type: "Real-Time Messaging Platform",
+    desc: "A real-time chat application that enables instant communication using Socket.io with a scalable MERN architecture.",
     points: [
-      "Real-time messaging using Socket.io",
-      "Instant communication system",
-      "Scalable backend architecture",
+      "Enabled real-time messaging with Socket.io.",
+      "Designed a responsive and interactive chat interface.",
+      "Built a scalable backend for efficient communication.",
     ],
     tech: ["React", "Socket.io", "Node.js", "Express"],
-    github: "https://github.com/Nareshkumar23-fd/MERN-CHAT-APPLICATION",
     img: assets.chat,
   },
+
   {
     title: "MERN Authentication System",
-    type: "Backend Security",
-    desc: "Secure authentication system with JWT, bcrypt and protected routes.",
+    type: "Authentication & Security",
+    desc: "A secure authentication solution implementing JWT-based authorization, password encryption, and protected application routes.",
     points: [
-      "JWT authentication system",
-      "Password encryption using bcrypt",
-      "Protected routes implementation",
+      "Implemented secure JWT authentication.",
+      "Protected user credentials using bcrypt encryption.",
+      "Developed role-based access with protected routes.",
     ],
     tech: ["Node.js", "JWT", "MongoDB", "Express"],
-    github: "https://github.com/Nareshkumar23-fd/MERN-AUTHENTICATION-SYSTEM",
-    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    img: assets.panel,
   },
+
   {
     title: "Portfolio Website",
-    type: "Frontend + UI/UX",
-    desc: "Modern developer portfolio built with React, Tailwind CSS and Framer Motion.",
+    type: "Personal Portfolio",
+    desc: "A modern portfolio website showcasing projects, technical skills, and professional experience with smooth animations and responsive design.",
     points: [
-      "Animated UI using Framer Motion",
-      "Dark/Light theme support",
-      "Responsive design system",
+      "Created interactive UI with Framer Motion animations.",
+      "Implemented responsive layouts using Tailwind CSS.",
+      "Designed a clean and professional user experience.",
     ],
     tech: ["React", "Tailwind CSS", "Framer Motion"],
-    github: "#",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    img: assets.portfolio,
   },
 ];
 

@@ -4,30 +4,30 @@ import { BookOutlined, TrophyOutlined, ReadOutlined } from "@ant-design/icons";
 
 const education = [
   {
-    title: "Bachelor of Computer Science (B.Sc CS)",
+    title: "Bachelor of Computer Science (B.Sc. Computer Science)",
     institute: "NMS SVN College, Madurai",
     score: "70%",
     year: "2021 – 2024",
     icon: <TrophyOutlined />,
-    desc: "Graduated with strong foundation in programming, DSA, and web development.",
+    desc: "Completed a Bachelor's degree in Computer Science with a strong foundation in software development, data structures, database management, operating systems, computer networks, and web technologies. Developed multiple academic and personal projects using the MERN stack, strengthening practical problem-solving and full-stack development skills.",
     color: "#7c3aed",
   },
   {
-    title: "HSC (12th — Computer Science)",
-    institute: "St Britto Higher Secondary School, Madurai",
+    title: "Higher Secondary Certificate (HSC) – Computer Science",
+    institute: "St. Britto Higher Secondary School, Madurai",
     score: "63%",
     year: "2019 – 2021",
     icon: <ReadOutlined />,
-    desc: "Focused on Computer Science, Mathematics and logical programming basics.",
+    desc: "Specialized in Computer Science with subjects including Programming, Mathematics, Physics, and Chemistry. Built a solid understanding of programming fundamentals, logical reasoning, algorithms, and analytical thinking that laid the foundation for higher education.",
     color: "#9333ea",
   },
   {
-    title: "SSLC (10th Standard)",
-    institute: "St Britto Matriculation School, Madurai",
+    title: "Secondary School Leaving Certificate (SSLC)",
+    institute: "St. Britto Matriculation School, Madurai",
     score: "67%",
     year: "2018 – 2019",
     icon: <BookOutlined />,
-    desc: "Completed foundational education with strong academic performance.",
+    desc: "Successfully completed secondary education with a balanced academic performance across science, mathematics, and language subjects. Developed strong discipline, communication skills, teamwork, and a keen interest in technology and computers.",
     color: "#a855f7",
   },
 ];

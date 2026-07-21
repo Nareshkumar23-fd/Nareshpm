@@ -5,6 +5,8 @@ import spicyfriedchiken from "../Assets/Spicyfriedchicken.png"
 import nareshmusicstore from "../Assets/nareshmusicstore.png"
 import forever from "../Assets/forever.png"
 import chat from "../Assets/chat.png"
+import portfolio from "../Assets/portfolio.png"
+import panel from "../Assets/panel.png"
 
 export const assets = {
     nareshpm,
@@ -13,5 +15,7 @@ export const assets = {
     spicyfriedchiken,
     nareshmusicstore,
     forever,
-    chat
+    chat,
+    portfolio,
+    panel
 }

@@ -205,7 +205,6 @@ const Footer = () => {
               {[
                 { icon: <GithubOutlined />, url: "https://github.com/Nareshkumar23-fd", label: "GitHub" },
                 { icon: <LinkedinOutlined />, url: "https://linkedin.com/in/nareshpm", label: "LinkedIn" },
-                { icon: <TwitterOutlined />, url: "https://twitter.com/", label: "Twitter" },
                 { icon: <InstagramOutlined />, url: "https://instagram.com/", label: "Instagram" },
               ].map((social, index) => (
                 <motion.a
@@ -247,7 +246,7 @@ const Footer = () => {
           </p>
 
           <div className="flex items-center gap-4 text-sm font-semibold" style={{ color: "var(--text-dim)" }}>
-            <span>Built with ❤️ using</span>
+            <span>Built with using</span>
             <span className="flex items-center gap-2">
               <span className="text-xs px-2 py-1 rounded-md" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>React</span>
               <span className="text-xs px-2 py-1 rounded-md" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>Tailwind</span>

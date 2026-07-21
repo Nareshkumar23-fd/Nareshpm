@@ -9,22 +9,24 @@ import {
   ApiOutlined,
   DatabaseOutlined,
   DeploymentUnitOutlined,
+  BookOutlined,
 } from "@ant-design/icons";
 
 const skills = [
-  { name: "HTML5",               percent: 95, icon: <Html5Outlined />,         cat: "Frontend" },
-  { name: "CSS3",                percent: 92, icon: <BgColorsOutlined />,       cat: "Frontend" },
-  { name: "Tailwind CSS",        percent: 94, icon: <ThunderboltOutlined />,    cat: "Frontend" },
-  { name: "Bootstrap",           percent: 85, icon: <DashboardOutlined />,      cat: "Frontend" },
-  { name: "JavaScript",          percent: 93, icon: <CodeOutlined />,           cat: "Language" },
-  { name: "TypeScript",          percent: 78, icon: <CodeOutlined />,           cat: "Language" },
-  { name: "React JS",            percent: 90, icon: <ApiOutlined />,            cat: "Framework" },
-  { name: "Node JS",             percent: 82, icon: <ApiOutlined />,            cat: "Backend" },
-  { name: "Express JS",          percent: 80, icon: <ApiOutlined />,            cat: "Backend" },
-  { name: "MongoDB",             percent: 85, icon: <DatabaseOutlined />,       cat: "Database" },
-  { name: "SQL",                 percent: 75, icon: <DatabaseOutlined />,       cat: "Database" },
-  { name: "Postman (API Testing)",percent: 88, icon: <ApiOutlined />,           cat: "Tools" },
-  { name: "Vercel / Render",     percent: 88, icon: <DeploymentUnitOutlined />, cat: "Deploy" },
+  { name: "HTML5",                percent: 95, icon: <Html5Outlined />,          cat: "Frontend" },
+  { name: "CSS3",                 percent: 92, icon: <BgColorsOutlined />,        cat: "Frontend" },
+  { name: "Tailwind CSS",         percent: 94, icon: <ThunderboltOutlined />,     cat: "Frontend" },
+  { name: "Bootstrap",            percent: 85, icon: <DashboardOutlined />,       cat: "Frontend" },
+  { name: "JavaScript",           percent: 93, icon: <CodeOutlined />,            cat: "Language" },
+  { name: "TypeScript",           percent: 78, icon: <CodeOutlined />,            cat: "Language" },
+  { name: "React JS",             percent: 90, icon: <ApiOutlined />,             cat: "Framework" },
+  { name: "Node JS",              percent: 82, icon: <ApiOutlined />,             cat: "Backend" },
+  { name: "Express JS",           percent: 80, icon: <ApiOutlined />,             cat: "Backend" },
+  { name: "MongoDB",              percent: 85, icon: <DatabaseOutlined />,        cat: "Database" },
+  { name: "SQL",                  percent: 75, icon: <DatabaseOutlined />,        cat: "Database" },
+  { name: "Postman (API Testing)", percent: 88, icon: <ApiOutlined />,            cat: "Tools" },
+  { name: "Notion",               percent: 90, icon: <BookOutlined />,            cat: "Tools" },
+  { name: "Vercel / Render",      percent: 88, icon: <DeploymentUnitOutlined />,  cat: "Deploy" },
 ];
 
 const Skill = () => {

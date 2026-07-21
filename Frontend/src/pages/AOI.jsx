@@ -1,15 +1,43 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
+import {
+  FaReact,
+  FaNodeJs,
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaGitAlt,
+} from "react-icons/fa";
+
+import {
+  SiExpress,
+  SiMongodb,
+  SiTailwindcss,
+  SiPostman,
+  SiRedux,
+} from "react-icons/si";
+
 const interests = [
-  "Building MERN Stack Applications 💻",
-  "Designing Clean UI with React + Tailwind 🎨",
-  "REST API Development & Backend Architecture ⚙️",
-  "Authentication Systems (JWT, OAuth) 🔐",
-  "Real-time Apps using Socket.io ⚡",
-  "Database Design (MongoDB & SQL) 🗄️",
-  "Deployment using Vercel & Render 🚀",
-  "Writing Clean & Scalable Code 🧠",
+  "Building scalable and responsive MERN stack applications by developing modern frontend interfaces and robust backend services.",
+
+  "Designing clean, user-friendly, and responsive web interfaces using React, Tailwind CSS, and modern UI/UX principles.",
+
+  "Developing secure and efficient RESTful APIs with Express.js and integrating them seamlessly with frontend applications.",
+
+  "Implementing authentication and authorization systems using JWT, role-based access control, and secure password encryption techniques.",
+
+  "Creating real-time web applications with Socket.io to enable instant communication, live notifications, and collaborative user experiences.",
+
+  "Designing and managing database structures using MongoDB and SQL with a focus on performance, scalability, and data integrity.",
+
+  "Deploying and maintaining full-stack applications using cloud platforms such as Vercel and Render while following modern deployment practices.",
+
+  "Writing clean, maintainable, and scalable code by following industry best practices, reusable component architecture, and version control workflows.",
+
+  "Continuously learning new technologies, software development methodologies, and best practices to enhance technical expertise and deliver high-quality applications.",
+
+  "Solving real-world business problems by developing efficient, reliable, and user-centric software solutions that improve productivity and user experience."
 ];
 
 const AOI = () => {
@@ -128,25 +156,83 @@ const AOI = () => {
 
             {/* TERMINAL CONTENT */}
             <div className="p-6 md:p-8">
-              <p className="text-xs mb-4 font-mono font-bold" style={{ color: "var(--color-primary)" }}>
+              <p
+                className="text-xs mb-4 font-mono font-bold"
+                style={{ color: "var(--color-primary)" }}
+              >
                 active-focus --live
               </p>
 
-              <p className="text-lg md:text-xl font-mono min-h-[80px] leading-relaxed font-bold" style={{ color: "var(--text-primary)" }}>
+              <p
+                className="text-lg md:text-xl font-mono min-h-[80px] leading-relaxed font-bold"
+                style={{ color: "var(--text-primary)" }}
+              >
                 {text}
-                <span className="animate-pulse" style={{ color: "var(--color-primary)" }}>|</span>
+                <span
+                  className="animate-pulse"
+                  style={{ color: "var(--color-primary)" }}
+                >
+                  |
+                </span>
               </p>
 
               {/* MINI STATS */}
               <div className="mt-8 grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl text-center section-card">
-                  <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--color-primary)" }}>Focus Areas</p>
-                  <p className="text-2xl font-black" style={{ color: "var(--text-primary)" }}>8+</p>
+                  <p
+                    className="text-xs font-bold uppercase tracking-widest mb-1"
+                    style={{ color: "var(--color-primary)" }}
+                  >
+                    Focus Areas
+                  </p>
+                  <p
+                    className="text-2xl font-black"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    8+
+                  </p>
                 </div>
 
                 <div className="p-4 rounded-xl text-center section-card">
-                  <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--color-primary)" }}>Stack</p>
-                  <p className="text-2xl font-black" style={{ color: "var(--text-primary)" }}>MERN</p>
+                  <p
+                    className="text-xs font-bold uppercase tracking-widest mb-1"
+                    style={{ color: "var(--color-primary)" }}
+                  >
+                    Stack
+                  </p>
+                  <p
+                    className="text-2xl font-black"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    MERN
+                  </p>
+                </div>
+              </div>
+
+              {/* TECH STACK */}
+              <div
+                className="mt-8 pt-6 border-t"
+                style={{ borderColor: "var(--border-muted)" }}
+              >
+                <p
+                  className="text-xs font-bold uppercase tracking-widest mb-5 text-center"
+                  style={{ color: "var(--color-primary)" }}
+                >
+                  Technologies I Work With
+                </p>
+
+                <div className="flex flex-wrap justify-center gap-6 text-4xl">
+                  <FaHtml5 className="text-orange-500 hover:scale-110 transition-transform duration-300" />
+                  <FaCss3Alt className="text-blue-500 hover:scale-110 transition-transform duration-300" />
+                  <FaJs className="text-yellow-400 hover:scale-110 transition-transform duration-300" />
+                  <FaReact className="text-cyan-400 animate-spin slow-spin hover:scale-110 transition-transform duration-300" />
+                  <SiTailwindcss className="text-sky-400 hover:scale-110 transition-transform duration-300" />
+                  <SiRedux className="text-purple-500 hover:scale-110 transition-transform duration-300" />
+                  <FaNodeJs className="text-green-500 hover:scale-110 transition-transform duration-300" />
+                  <SiExpress className="hover:scale-110 transition-transform duration-300" />
+                  <SiMongodb className="text-green-600 hover:scale-110 transition-transform duration-300" />
+                  <SiPostman className="text-orange-600 hover:scale-110 transition-transform duration-300" />
+                  <FaGitAlt className="text-red-500 hover:scale-110 transition-transform duration-300" />
                 </div>
               </div>
             </div>
