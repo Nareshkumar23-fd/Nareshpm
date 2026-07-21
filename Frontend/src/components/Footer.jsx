@@ -206,6 +206,7 @@ const Footer = () => {
                 { icon: <GithubOutlined />, url: "https://github.com/Nareshkumar23-fd", label: "GitHub" },
                 { icon: <LinkedinOutlined />, url: "https://linkedin.com/in/nareshpm", label: "LinkedIn" },
                 { icon: <InstagramOutlined />, url: "https://instagram.com/", label: "Instagram" },
+                
               ].map((social, index) => (
                 <motion.a
                   key={index}
