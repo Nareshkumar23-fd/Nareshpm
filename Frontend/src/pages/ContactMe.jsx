@@ -22,6 +22,7 @@ const ContactMe = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -32,9 +33,12 @@ const ContactMe = () => {
 
     setLoading(true);
 
-
     try {
-      const response = await fetch("http://localhost:2000/api/contact", {
+      const API_URL = import.meta.env.DEV
+        ? "http://localhost:2000"
+        : import.meta.env.VITE_API;
+
+      const response = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,6 +73,8 @@ const ContactMe = () => {
       setLoading(false);
     }
   };
+
+
 
 
 
@@ -267,8 +273,8 @@ const ContactMe = () => {
               type="submit"
               disabled={loading}
               className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all mt-2 cursor-pointer shadow-lg ${loading
-                  ? "opacity-70 cursor-not-allowed"
-                  : "hover:scale-[1.02]"
+                ? "opacity-70 cursor-not-allowed"
+                : "hover:scale-[1.02]"
                 }`}
               style={{
                 background:
