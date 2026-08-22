@@ -11,7 +11,15 @@ const PORT = process.env.PORT || 2000
 
 app.use(express.json());
 
-const AllowedOrigins = ["https://nareshpm.vercel.app", "http://localhost:3001",]
+const AllowedOrigins = [
+  process.env.FRONTEND_PROD_URL || "https://nareshpm.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3001",
+];
+
+console.log("Allowed Origins:", AllowedOrigins);
+console.log("GMAIL_USER loaded:", process.env.GMAIL_USER ? "YES" : "NO - CHECK ENV VARS");
+console.log("GMAIL_APP_PASSWORD loaded:", process.env.GMAIL_APP_PASSWORD ? "YES" : "NO - CHECK ENV VARS");
 
 app.use(cors({
     origin: AllowedOrigins,

@@ -48,7 +48,9 @@ export const sendContactEmail = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Email error:", error);
+        console.error("Email error code:", error.code);
+        console.error("Email error message:", error.message);
+        console.error("Email error response:", error.response);
 
         return res.status(500).json({
             success: false,
