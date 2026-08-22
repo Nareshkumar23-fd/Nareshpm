@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 2000
 
 app.use(express.json());
 
-const AllowedOrigins = ["http://localhost:3001",process.env.FRONTEND_PROD_URL]
+const AllowedOrigins = ["http://localhost:3001","https://nareshpm.vercel.app"]
 
 app.use(cors({
     origin: AllowedOrigins,
