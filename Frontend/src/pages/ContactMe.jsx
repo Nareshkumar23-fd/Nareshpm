@@ -38,6 +38,15 @@ const ContactMe = () => {
         ? "http://localhost:2000"
         : import.meta.env.VITE_API;
 
+      // Render free tier can take 50+ seconds to wake up from sleep
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 60000); // 60s timeout
+
+      // Show a friendly message if server is waking up
+      const slowToast = setTimeout(() => {
+        toast.loading("Server is waking up, please wait...", { id: "slow-server" });
+      }, 5000);
+
       const response = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: {
@@ -48,7 +57,12 @@ const ContactMe = () => {
           email: form.email,
           message: form.message,
         }),
+        signal: controller.signal,
       });
+
+      clearTimeout(timeoutId);
+      clearTimeout(slowToast);
+      toast.dismiss("slow-server");
 
       const data = await response.json();
 
@@ -64,11 +78,14 @@ const ContactMe = () => {
         message: "",
       });
     } catch (error) {
+      toast.dismiss("slow-server");
       console.error("Contact form error:", error);
 
-      toast.error(
-        error.message || "Failed to send message. Please try again."
-      );
+      const msg = error.name === "AbortError"
+        ? "Request timed out. The server may be starting up — please try again in a moment."
+        : error.message || "Failed to send message. Please try again.";
+
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
