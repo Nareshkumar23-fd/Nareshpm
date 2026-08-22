@@ -8,6 +8,7 @@ import {
   LinkedinOutlined,
   SendOutlined,
 } from "@ant-design/icons";
+import toast from "react-hot-toast";
 
 const ContactMe = () => {
   const [form, setForm] = useState({
@@ -15,19 +16,65 @@ const ContactMe = () => {
     email: "",
     message: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Message Sent 🚀");
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      toast.error("Please fill all fields");
+      return;
+    }
+
+    setLoading(true);
+
+
+    try {
+      const response = await fetch("http://localhost:2000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send message");
+      }
+
+      toast.success("Message sent successfully!");
+
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      toast.error(
+        error.message || "Failed to send message. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
+
+
   return (
-    <section 
-      id="contactme" 
+    <section
+      id="contactme"
       className="relative w-full min-h-screen py-24 overflow-hidden"
       style={{
         backgroundColor: "var(--section-alt-bg)",
@@ -67,7 +114,7 @@ const ContactMe = () => {
       </div>
 
       {/* GRID */}
-<div className="relative z-10 w-full px-2 sm:px-6 md:px-12 lg:px-20 grid lg:grid-cols-2 gap-10 mx-auto">        {/* 🔥 LEFT PANEL */}
+      <div className="relative z-10 w-full px-2 sm:px-6 md:px-12 lg:px-20 grid lg:grid-cols-2 gap-10 mx-auto">        {/* 🔥 LEFT PANEL */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -118,9 +165,9 @@ const ContactMe = () => {
           </div>
 
           {/* CODE STYLE BOX */}
-          <div 
+          <div
             className="mt-10 p-5 rounded-2xl font-mono text-xs shadow-inner"
-            style={{ 
+            style={{
               background: "var(--bg-muted)",
               border: "1px solid var(--border-default)",
               color: "var(--color-primary)"
@@ -159,7 +206,7 @@ const ContactMe = () => {
 
           {/* FORM BODY */}
           <div className="p-8 md:p-10 space-y-6 flex-1 flex flex-col justify-center">
-            
+
             <div>
               <label className="block text-sm font-semibold mb-2" style={{ color: "var(--section-text-h)" }}>Full Name</label>
               <input
@@ -215,16 +262,35 @@ const ContactMe = () => {
               />
             </div>
 
+
             <button
               type="submit"
-              className="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-all mt-2 shadow-lg"
+              disabled={loading}
+              className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all mt-2 cursor-pointer shadow-lg ${loading
+                  ? "opacity-70 cursor-not-allowed"
+                  : "hover:scale-[1.02]"
+                }`}
               style={{
-                background: "linear-gradient(90deg, var(--color-primary), var(--color-accent))",
-                color: "#ffffff"
+                background:
+                  "linear-gradient(90deg, var(--color-primary), var(--color-accent))",
+                color: "#ffffff",
               }}
             >
-              Send Message <SendOutlined />
+              {loading ? (
+                <>
+                  <span
+                    className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                  />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  Send Message <SendOutlined />
+                </>
+              )}
             </button>
+
+
           </div>
         </motion.form>
 

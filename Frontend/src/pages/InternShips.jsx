@@ -10,7 +10,7 @@ import {
 const internships = [
   {
     company: "Beleaf Technologies",
-    role: "Full Stack Developer Trainee",
+    role: "Full Stack Developer Intern",
     type: "Blockchain Development Company",
     period: "2025 — 3 Months",
     desc: "Completed hands-on training in full-stack web development while gaining exposure to blockchain technology and strengthening core programming skills through practical coding.",
@@ -20,11 +20,39 @@ const internships = [
       "Improved problem-solving and debugging skills by writing code independently.",
       "Followed software development best practices and collaborative workflows.",
     ],
-    tech: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
+    tech: ["HTML", "CSS", "Bootstrap", "JavaScript", "React", "Node.js", "MongoDB"],
     color: "#7c3aed",
   },
+
   {
-    company: "Askeva",
+    company: "Self-Learning",
+    role: "Backend Developer",
+    type: "Freelancing / Job Seeking",
+    period: "2026 — 3 Months",
+    desc: "Focused on building backend applications and strengthening core backend development skills.",
+    points: [
+      "Learned and built RESTful APIs using the MERN stack.",
+      "Worked with Cloudinary, Socket.IO, and third-party integrations.",
+      "Strengthened core JavaScript concepts and vanilla JavaScript fundamentals.",
+      "Built and practiced backend projects from scratch to improve practical development skills.",
+    ],
+    tech: [
+      "Node.js",
+      "Express.js",
+      "Cloudinary",
+      "Socket.IO",
+      "Node Cron",
+      "Notifications",
+      "Authentication & Authorization",
+    ],
+    color: "#9333ea",
+  },
+
+
+
+
+  {
+    company: "AskEVA Communications Private Limited",
     role: "Software Developer Intern",
     type: "Product-Based Company",
     period: "2026 — 6 Months",
@@ -35,7 +63,7 @@ const internships = [
       "Learned the complete product development workflow step by step.",
       "Built responsive, scalable, and user-friendly web applications.",
     ],
-    tech: ["React", "Node.js", "Express.js", "MongoDB", "REST API"],
+    tech: ["Ant Design", "Redux toolkit", "Sendpulse", "CRM Leads", "S3Buckets", "Manual Testing", "System Architect"],
     color: "#9333ea",
   },
 ];
