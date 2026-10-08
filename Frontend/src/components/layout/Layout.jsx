@@ -1,7 +1,7 @@
 import React from 'react'
-import NavBar from '../components/NavBar'
-import Footer from '../components/Footer'
-import PortfolioPages from '../Router/PortfolioPages'
+import NavBar from '../common/NavBar'
+import Footer from '../common/Footer'
+import PortfolioPages from '../../router/PortfolioPages'
 
 const Layout = () => {
     return (

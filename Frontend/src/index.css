@@ -589,3 +589,6 @@ div, p, ul, li, a {
   transition-duration: 0.25s;
   transition-timing-function: ease;
 }
+
+
+.nav-menu { display: flex; } .desktop-actions { display: flex; } .mobile-actions { display: none; } /* Mobile */ @media (max-width: 767px) { .nav-menu { display: none; } .desktop-actions { display: none; } .mobile-actions { display: flex; } }

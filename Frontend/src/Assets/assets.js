@@ -1,12 +1,12 @@
-import nareshpm from "../Assets/npm.jpeg";
-import npm from "../Assets/npmbanner.jpeg";
-import resume from "../Assets/NARESH PM DEV.pdf";
-import spicyfriedchiken from "../Assets/Spicyfriedchicken.png"
-import nareshmusicstore from "../Assets/nareshmusicstore.png"
-import forever from "../Assets/forever.png"
-import chat from "../Assets/chat.png"
-import portfolio from "../Assets/portfolio.png"
-import panel from "../Assets/panel.png"
+import nareshpm from "../assets/npm.jpeg";
+import npm from "../assets/npmbanner.jpeg";
+import resume from "../assets/NARESH PM DEV.pdf";
+import spicyfriedchiken from "../assets/Spicyfriedchicken.png"
+import nareshmusicstore from "../assets/nareshmusicstore.png"
+import forever from "../assets/forever.png"
+import chat from "../assets/chat.png"
+import portfolio from "../assets/portfolio.png"
+import panel from "../assets/panel.png"
 
 export const assets = {
     nareshpm,
