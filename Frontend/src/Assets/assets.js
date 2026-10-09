@@ -1,5 +1,5 @@
 import nareshpm from "../assets/npm.jpeg";
-import npm from "../assets/npmbanner.jpeg";
+import npm from "../assets/npmbanner.png";
 import resume from "../assets/NARESH PM DEV.pdf";
 import spicyfriedchiken from "../assets/Spicyfriedchicken.png"
 import nareshmusicstore from "../assets/nareshmusicstore.png"
