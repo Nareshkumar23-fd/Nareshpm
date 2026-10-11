@@ -491,7 +491,13 @@ div, p, ul, li, a {
   background-size: 40px 40px;
 }
 
+/* ── Hide scrollbars utility (cross-browser) ── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
-
-
-.nav-menu { display: flex; } .desktop-actions { display: flex; } .mobile-actions { display: none; } /* Mobile */ @media (max-width: 767px) { .nav-menu { display: none; } .desktop-actions { display: none; } .mobile-actions { display: flex; } }
+.nav-menu { display: flex; } .desktop-actions { display: flex; } .mobile-actions { display: none; } /* Mobile */ @media (max-width: 767px) { .nav-menu { display: none; } .desktop-actions { display: none; } .mobile-actions { display: flex; } }
