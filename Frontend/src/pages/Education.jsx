@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { BookOutlined, TrophyOutlined, ReadOutlined } from "@ant-design/icons";
+import { BookOutlined, TrophyOutlined, ReadOutlined, ArrowUpOutlined } from "@ant-design/icons";
 
 const education = [
   {
@@ -31,6 +31,15 @@ const education = [
     color: "#a855f7",
   },
 ];
+
+// Shown as a staircase: school first, degree at the top.
+const steps = [...education].reverse();
+
+const RADIUS = 30;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+// Plinth (stair) heights on desktop — rises with each level.
+const PLINTH_HEIGHTS = [56, 112, 168];
 
 const Education = () => {
   return (
@@ -70,95 +79,159 @@ const Education = () => {
           </span>
         </h2>
         <p className="text-base" style={{ color: "var(--section-text-p)" }}>
-          Academic Journey & Qualifications
+          Climbing step by step — from school fundamentals to a computer science degree
         </p>
       </motion.div>
 
-      {/* TIMELINE */}
-      <div className="relative w-full px-6 md:px-12 lg:px-20 z-10">
+      {/* STAIRCASE */}
+      <div className="relative z-10 mx-auto px-6 md:px-12 lg:px-20">
+        <div className="grid lg:grid-cols-3 gap-8 lg:gap-0 items-end">
+          {steps.map((item, i) => {
+            const percent = parseInt(item.score, 10);
+            const startYear = item.year.split("–")[0].trim();
+            const endYear = item.year.split("–")[1]?.trim();
+            const isLast = i === steps.length - 1;
 
-        {/* CENTER LINE */}
-        <div
-          className="absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] hidden md:block"
-          style={{
-            background: "linear-gradient(to bottom, #7c3aed, #a855f7, transparent)",
-            boxShadow: "0 0 20px rgba(124,58,237,0.30)",
-          }}
-        />
-
-        <div className="space-y-16">
-          {education.map((item, i) => {
-            const isLeft = i % 2 === 0;
             return (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
                 viewport={{ once: true }}
-                className="relative flex items-center w-full"
+                className="relative flex flex-col lg:px-3"
               >
-                {/* TIMELINE DOT */}
-                <div
-                  className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full z-20 hidden md:block"
+                {/* CARD */}
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  className="relative rounded-3xl p-6 section-card overflow-hidden flex flex-col"
                   style={{
-                    background: item.color,
-                    boxShadow: `0 0 20px ${item.color}88`,
-                    border: "3px solid var(--section-bg)",
+                    border: `1px solid ${item.color}44`,
+                    boxShadow: `0 20px 40px -20px ${item.color}66`,
                   }}
-                />
+                >
+                  {/* Soft colored glow bubble */}
+                  <div
+                    className="absolute -top-12 -right-12 w-36 h-36 rounded-full pointer-events-none"
+                    style={{ background: `${item.color}14` }}
+                  />
 
-                {/* CARD CONTAINER */}
-                <div className={`w-full flex ${isLeft ? "md:justify-start" : "md:justify-end"}`}>
-                  <motion.div
-                    whileHover={{ y: -4, scale: 1.01 }}
-                    className="w-full md:w-[45%] rounded-2xl p-6 md:p-7 section-card"
-                    style={{ position: "relative", overflow: "hidden" }}
-                  >
-                    {/* Top accent */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-[3px] rounded-t-2xl"
-                      style={{ background: `linear-gradient(90deg, ${item.color}, ${item.color}55)` }}
-                    />
+                  {/* Level label + year */}
+                  <div className="relative flex items-center justify-between mb-5">
+                    <span
+                      className="text-[11px] font-black uppercase tracking-[0.25em]"
+                      style={{ color: item.color }}
+                    >
+                      Level {String(i + 1).padStart(2, "0")}
+                      {isLast && <ArrowUpOutlined className="ml-1" />}
+                    </span>
+                    <span
+                      className="text-[11px] font-semibold px-3 py-1 rounded-full"
+                      style={{
+                        background: `${item.color}14`,
+                        color: item.color,
+                        border: `1px solid ${item.color}33`,
+                      }}
+                    >
+                      {item.year}
+                    </span>
+                  </div>
 
-                    {/* HEADER ROW */}
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
-                          style={{ background: `${item.color}18`, color: item.color }}
-                        >
-                          {item.icon}
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold leading-tight" style={{ color: "var(--section-text-h)" }}>
-                            {item.title}
-                          </h3>
-                          <p className="text-xs mt-0.5" style={{ color: "var(--section-text-p)" }}>
-                            {item.institute}
-                          </p>
-                        </div>
-                      </div>
-                      {/* SCORE BADGE */}
-                      <div className="flex flex-col items-end flex-shrink-0 gap-1">
-                        <span
-                          className="text-sm font-bold px-2.5 py-0.5 rounded-lg"
-                          style={{ background: `${item.color}18`, color: item.color }}
-                        >
-                          {item.score}
-                        </span>
-                        <span className="text-[10px]" style={{ color: "var(--text-dim)" }}>
-                          {item.year}
-                        </span>
-                      </div>
+                  {/* Score ring with icon */}
+                  <div className="relative flex items-center gap-4 mb-5">
+                    <div className="relative w-[76px] h-[76px] flex-shrink-0 flex items-center justify-center">
+                      <svg className="absolute inset-0 -rotate-90" viewBox="0 0 76 76">
+                        <circle
+                          cx="38"
+                          cy="38"
+                          r={RADIUS}
+                          fill="none"
+                          strokeWidth="5"
+                          style={{ stroke: "var(--border-muted)" }}
+                        />
+                        <motion.circle
+                          cx="38"
+                          cy="38"
+                          r={RADIUS}
+                          fill="none"
+                          strokeWidth="5"
+                          strokeLinecap="round"
+                          strokeDasharray={CIRCUMFERENCE}
+                          initial={{ strokeDashoffset: CIRCUMFERENCE }}
+                          whileInView={{ strokeDashoffset: CIRCUMFERENCE * (1 - percent / 100) }}
+                          transition={{ duration: 1.2, delay: 0.3 + i * 0.15, ease: "easeOut" }}
+                          viewport={{ once: true }}
+                          style={{ stroke: item.color, filter: `drop-shadow(0 0 4px ${item.color}88)` }}
+                        />
+                      </svg>
+                      <span className="relative text-lg font-black" style={{ color: item.color }}>
+                        {item.score}
+                      </span>
                     </div>
 
-                    {/* DESCRIPTION */}
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--section-text-p)" }}>
-                      {item.desc}
-                    </p>
-                  </motion.div>
-                </div>
+                    <div className="min-w-0">
+                      <div
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-lg mb-2"
+                        style={{ background: `${item.color}18`, color: item.color }}
+                      >
+                        {item.icon}
+                      </div>
+                      <p
+                        className="text-[11px] font-bold uppercase tracking-widest"
+                        style={{ color: "var(--section-text-p)" }}
+                      >
+                        Final Score
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Title + institute */}
+                  <h3
+                    className="relative text-base font-bold leading-snug mb-2"
+                    style={{ color: "var(--section-text-h)" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="relative flex items-center gap-2 text-xs font-medium mb-4"
+                    style={{ color: item.color }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: item.color }} />
+                    {item.institute}
+                  </p>
+
+                  {/* Description */}
+                  <p className="relative text-[13px] leading-relaxed" style={{ color: "var(--section-text-p)" }}>
+                    {item.desc}
+                  </p>
+                </motion.div>
+
+                {/* STAIR PLINTH (desktop only) */}
+                <motion.div
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  transition={{ duration: 0.7, delay: 0.2 + i * 0.15, ease: "easeOut" }}
+                  viewport={{ once: true }}
+                  className="hidden lg:flex items-end justify-between px-5 pb-3 mt-4 origin-bottom rounded-t-2xl"
+                  style={{
+                    height: PLINTH_HEIGHTS[i],
+                    background: `linear-gradient(180deg, ${item.color}33, ${item.color}0d)`,
+                    border: `1px solid ${item.color}33`,
+                    borderBottom: "none",
+                  }}
+                >
+                  <span
+                    className="text-4xl font-black leading-none"
+                    style={{ color: "transparent", WebkitTextStroke: `1.5px ${item.color}` }}
+                  >
+                    {startYear}
+                  </span>
+                  {endYear && (
+                    <span className="text-xs font-bold tracking-widest" style={{ color: item.color }}>
+                      → {endYear}
+                    </span>
+                  )}
+                </motion.div>
               </motion.div>
             );
           })}

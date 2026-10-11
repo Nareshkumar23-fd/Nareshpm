@@ -2,97 +2,9 @@
 @import "tailwindcss";
 
 /* ================================================================
-   THEME DESIGN TOKENS — Light Mode (default)
+   THEME DESIGN TOKENS — Dark Theme (Default)
    ================================================================ */
-:root {
-  /* ── Backgrounds ── */
-  --bg-base:          #ffffff;
-  --bg-subtle:        #f5f3ff;
-  --bg-muted:         #f0eeff;
-  --bg-card:          #ffffff;
-  --bg-overlay:       rgba(255, 255, 255, 0.90);
-
-  /* ── Borders ── */
-  --border-default:   #e4daff;
-  --border-muted:     #ede9fe;
-  --border-strong:    #c4b5fd;
-
-  /* ── Text ── */
-  --text-primary:     #1e0a3c;
-  --text-secondary:   #4b2a8a;
-  --text-muted:       #6b5b8e;
-  --text-dim:         #a899c0;
-  --text-inverse:     #ffffff;
-
-  /* ── Brand / Accent ── */
-  --color-primary:    #7c3aed;
-  --color-accent:     #9333ea;
-  --color-highlight:  #a855f7;
-  --color-primary-10: rgba(124, 58, 237, 0.10);
-  --color-primary-20: rgba(124, 58, 237, 0.20);
-
-  /* ── Sidebar & Panel ── */
-  --sidebar-bg:       #ffffff;
-  --sidebar-border:   #ede9fe;
-  --sidebar-text:     #1e0a3c;
-  --sidebar-icon:     #7c3aed;
-  --sidebar-hover-bg: rgba(124, 58, 237, 0.08);
-  --sidebar-active-bg:#7c3aed;
-  --sidebar-active-text: #ffffff;
-
-  /* ── Navbar (Panel) ── */
-  --panel-nav-bg:     #ffffff;
-  --panel-nav-text:   #1e0a3c;
-  --panel-nav-shadow: 0 1px 8px rgba(124, 58, 237, 0.08);
-
-  /* ── Content area ── */
-  --content-bg:       #f5f3ff;
-  --content-card-bg:  #ffffff;
-  --content-card-border: #e4daff;
-  --content-card-shadow: 0 2px 12px rgba(124, 58, 237, 0.06);
-
-  /* ── Chart tooltip ── */
-  --tooltip-bg:       #ffffff;
-  --tooltip-border:   #e4daff;
-
-  /* ── Form inputs ── */
-  --input-bg:         #f9f7ff;
-  --input-border:     #d8b4fe;
-  --input-text:       #1e0a3c;
-  --input-placeholder:#a899c0;
-  --input-focus:      #7c3aed;
-
-  /* ── Logo text ── */
-  --logo-brand-text:  #000000;
-
-  /* ── Drawer ── */
-  --drawer-bg:        rgba(255, 255, 255, 0.98);
-
-  /* ── Section backgrounds ── */
-  --section-bg:       #ffffff;
-  --section-alt-bg:   #f9f7ff;
-  --section-text-h:   #1e0a3c;
-  --section-text-p:   #6b5b8e;
-  --section-card-bg:  rgba(255, 255, 255, 0.80);
-  --section-card-hover: rgba(255, 255, 255, 0.95);
-  --section-grid-color: rgba(124, 58, 237, 0.08);
-
-  /* ── Antd overrides — light ── */
-  --antd-bg:          #ffffff;
-  --antd-bg-header:   #faf8ff;
-  --antd-border:      #e4daff;
-  --antd-text:        #1e0a3c;
-  --antd-text-muted:  #6b5b8e;
-  --antd-row-hover:   rgba(124, 58, 237, 0.04);
-  --antd-row-odd:     #fdfcff;
-  --antd-modal-bg:    #ffffff;
-  --antd-input-bg:    #f9f7ff;
-  --antd-select-bg:   #f9f7ff;
-}
-
-/* ================================================================
-   THEME DESIGN TOKENS — Dark Mode
-   ================================================================ */
+:root,
 .dark {
   /* ── Backgrounds ── */
   --bg-base:          #0f0f14;
@@ -184,12 +96,12 @@
    ================================================================ */
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -579,16 +491,7 @@ div, p, ul, li, a {
   background-size: 40px 40px;
 }
 
-/* ================================================================
-   SMOOTH THEME TRANSITION — all elements
-   ================================================================ */
-*,
-*::before,
-*::after {
-  transition-property: background-color, border-color, color, box-shadow;
-  transition-duration: 0.25s;
-  transition-timing-function: ease;
-}
+
 
 
 .nav-menu { display: flex; } .desktop-actions { display: flex; } .mobile-actions { display: none; } /* Mobile */ @media (max-width: 767px) { .nav-menu { display: none; } .desktop-actions { display: none; } .mobile-actions { display: flex; } }

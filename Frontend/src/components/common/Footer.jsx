@@ -4,142 +4,174 @@ import {
   GithubOutlined,
   LinkedinOutlined,
   MailOutlined,
+  ArrowUpOutlined,
   HomeOutlined,
   CodeOutlined,
   AppstoreOutlined,
   BookOutlined,
   RocketOutlined,
-  AreaChartOutlined,
-  TwitterOutlined,
-  InstagramOutlined,
+  ContactsOutlined,
   DatabaseOutlined,
+  MobileOutlined,
   CloudOutlined,
   ToolOutlined,
-  MobileOutlined,
-  ContactsOutlined,
 } from "@ant-design/icons";
-
-const techStack = [
-  { name: "React.js", icon: "⚛️" },
-  { name: "Node.js", icon: "🟢" },
-  { name: "Express.js", icon: "🚀" },
-  { name: "MongoDB", icon: "🍃" },
-  { name: "Tailwind CSS", icon: "🎨" },
-  { name: "Socket.io", icon: "🔌" },
-  { name: "JavaScript", icon: "🟡" },
-  { name: "TypeScript", icon: "🔵" },
-  { name: "Redux", icon: "🔄" },
-  { name: "Next.js", icon: "▲" },
-  { name: "Docker", icon: "🐳" },
-  { name: "AWS", icon: "☁️" },
-];
 
 const quickLinks = [
   { name: "Home", href: "#home", icon: <HomeOutlined /> },
   { name: "Skills", href: "#skills", icon: <CodeOutlined /> },
   { name: "Projects", href: "#projects", icon: <AppstoreOutlined /> },
   { name: "Education", href: "#education", icon: <BookOutlined /> },
-  { name: "AOI", href: "#aoi", icon: <AreaChartOutlined /> },
   { name: "Internships", href: "#internships", icon: <RocketOutlined /> },
-  { name: "ContactME", href: "#contactme", icon: <ContactsOutlined /> },
+  { name: "Contact", href: "#contactme", icon: <ContactsOutlined /> },
 ];
 
 const expertise = [
-  { name: "Frontend Development", icon: <MobileOutlined />, desc: "React, Next.js, Tailwind" },
-  { name: "Backend Development", icon: <DatabaseOutlined />, desc: "Node.js, Express, APIs" },
-  { name: "Database Management", icon: <CloudOutlined />, desc: "MongoDB, SQL, Firebase" },
-  { name: "DevOps & Tools", icon: <ToolOutlined />, desc: "Docker, AWS, Git" },
+  {
+    name: "Frontend Development",
+    description: "React, Tailwind CSS",
+    icon: <MobileOutlined />,
+  },
+  {
+    name: "Backend Development",
+    description: "Node.js, Express, REST APIs",
+    icon: <CodeOutlined />,
+  },
+  {
+    name: "Database Design",
+    description: "MongoDB, SQL",
+    icon: <DatabaseOutlined />,
+  },
+  {
+    name: "Cloud & Tools",
+    description: "AWS, Git, Docker",
+    icon: <CloudOutlined />,
+  },
+];
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    url: "https://github.com/Nareshkumar23-fd",
+    icon: <GithubOutlined />,
+  },
+  {
+    label: "LinkedIn",
+    url: "https://linkedin.com/in/nareshpm",
+    icon: <LinkedinOutlined />,
+  },
 ];
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer 
-      className="relative w-full overflow-hidden border-t"
+    <footer
+      id="footer"
+      className="relative isolate overflow-hidden border-t"
       style={{
         backgroundColor: "var(--section-alt-bg)",
         borderColor: "var(--border-default)",
-        transition: "background-color 0.3s ease"
+        color: "var(--section-text-h)",
       }}
     >
-      {/* ANIMATED BACKGROUND */}
-      <div className="absolute inset-0 opacity-40 pointer-events-none">
-        <div className="w-full h-full grid-dot-pattern" />
-      </div>
+      {/* Subtle decorative accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-64 w-96 -translate-x-1/2 rounded-full blur-3xl opacity-10"
+        style={{ background: "var(--color-primary)" }}
+      />
 
-      {/* CONTENT */}
-      <div className="relative z-10 w-full mx-auto px-6 md:px-12 lg:px-20 py-16">
+      <div className="mx-auto w-full  px-5 py-12 sm:px-8 md:py-16 lg:px-12">
+        {/* Main footer */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
 
-        {/* MAIN GRID */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-12">
-
-          {/* BRAND SECTION */}
-          <div className="md:col-span-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
+          {/* Brand */}
+          <motion.div
+            className="lg:col-span-4"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+          >
+            <a
+              href="#home"
+              className="inline-flex items-baseline text-3xl font-bold tracking-tight"
+              aria-label="Naresh.dev - Home"
             >
-              <h2 className="text-3xl font-bold mb-4">
-                <span className="bg-gradient-to-r from-violet-600 to-purple-400 bg-clip-text text-transparent">
-                  Naresh
-                </span>
-                <span style={{ color: "var(--section-text-h)" }}>.dev</span>
-              </h2>
+              <span
+                className="bg-gradient-to-r from-violet-600 to-purple-400 bg-clip-text text-transparent"
+              >
+                dev
+              </span>
+              <span style={{ color: "var(--section-text-h)" }}>
+                Naresh
+              </span>
+            </a>
 
-              <p className="text-sm leading-relaxed mb-6 font-medium" style={{ color: "var(--section-text-p)" }}>
-                MERN Stack Developer passionate about building scalable,
-                real-time applications with modern UI/UX and robust backend architecture.
-              </p>
+            <p
+              className="mt-4 max-w-sm text-sm leading-7"
+              style={{ color: "var(--section-text-p)" }}
+            >
+              Full Stack MERN Developer focused on building
+              reliable backend systems, responsive interfaces,
+              and practical digital experiences.
+            </p>
 
-              {/* Expertise Tags */}
-              <div className="flex flex-wrap gap-2">
-                {expertise.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="px-3 py-1.5 rounded-full border transition-all duration-300 hover:scale-105 cursor-default"
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["MongoDB", "Express", "React", "Node.js"].map(
+                (tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border px-2.5 py-1 text-xs font-medium"
                     style={{
-                      background: "var(--color-primary-10)",
-                      borderColor: "var(--border-default)"
+                      color: "var(--color-primary)",
+                      borderColor: "var(--border-default)",
+                      backgroundColor: "var(--color-primary-10)",
                     }}
                   >
-                    <span className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--color-primary)" }}>
-                      <span>{item.icon}</span>
-                      {item.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+                    {tech}
+                  </span>
+                )
+              )}
+            </div>
+          </motion.div>
 
-          {/* QUICK LINKS */}
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--section-text-h)" }}>
-              Navigation
+          {/* Navigation */}
+          <div className="lg:col-span-3">
+            <h3
+              className="mb-5 text-xs font-bold uppercase tracking-[0.18em]"
+              style={{ color: "var(--section-text-h)" }}
+            >
+              Explore
             </h3>
-            <ul className="space-y-3">
+
+            <ul className="grid grid-cols-1 gap-x-4 gap-y-4">
               {quickLinks.map((item, index) => (
                 <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  key={item.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: index * 0.04 }}
                 >
-                  
                   <a
                     href={item.href}
-                    className="text-sm font-medium transition flex items-center gap-2 group"
+                    className="group inline-flex items-center gap-2 text-sm transition-colors duration-200"
                     style={{ color: "var(--section-text-p)" }}
-                    onMouseOver={(e) => e.target.style.color = "var(--color-primary)"}
-                    onMouseOut={(e) => e.target.style.color = "var(--section-text-p)"}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.color =
+                        "var(--color-primary)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color =
+                        "var(--section-text-p)";
+                    }}
                   >
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--color-primary)" }}>
+                    <span
+                      className="text-xs opacity-60 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    >
                       {item.icon}
                     </span>
                     {item.name}
@@ -149,112 +181,113 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* TECH STACK */}
-          <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--section-text-h)" }}>
-              Tech Stack
+          {/* Expertise */}
+          <div className="lg:col-span-3">
+            <h3
+              className="mb-5 text-xs font-bold uppercase tracking-[0.18em]"
+              style={{ color: "var(--section-text-h)" }}
+            >
+              What I Do
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {techStack.slice(0, 8).map((tech, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.05 }}
-                  viewport={{ once: true }}
-                  className="text-xs px-3 py-1.5 rounded-full border transition-all duration-300 flex items-center gap-1.5 hover:scale-105 cursor-default"
-                  style={{
-                    background: "var(--color-primary-10)",
-                    borderColor: "var(--border-default)",
-                    color: "var(--color-primary)"
-                  }}
-                >
-                  <span>{tech.icon}</span>
-                  <span className="font-bold">{tech.name}</span>
-                </motion.span>
+
+            <ul className="space-y-4">
+              {expertise.map((item) => (
+                <li key={item.name} className="flex items-start gap-3">
+                  <span
+                    className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border"
+                    style={{
+                      color: "var(--color-primary)",
+                      backgroundColor: "var(--color-primary-10)",
+                      borderColor: "var(--border-default)",
+                    }}
+                  >
+                    {item.icon}
+                  </span>
+
+                  <div>
+                    <p
+                      className="text-sm font-semibold"
+                      style={{ color: "var(--section-text-h)" }}
+                    >
+                      {item.name}
+                    </p>
+                    <p
+                      className="mt-1 text-xs leading-5"
+                      style={{ color: "var(--section-text-p)" }}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
               ))}
-            </div>
-            <div className="mt-4">
-              <span className="text-xs font-semibold" style={{ color: "var(--text-dim)" }}>
-                + {techStack.length - 8} more technologies
-              </span>
-            </div>
+            </ul>
           </div>
 
-          {/* CONTACT & SOCIAL */}
-          <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: "var(--section-text-h)" }}>
-              Connect
+          {/* Contact */}
+          <div className="lg:col-span-2">
+            <h3
+              className="mb-5 text-xs font-bold uppercase tracking-[0.18em]"
+              style={{ color: "var(--section-text-h)" }}
+            >
+              Get in Touch
             </h3>
 
-            {/* Email */}
-            <div className="flex items-center gap-3 mb-4 group cursor-pointer" onClick={() => window.open('mailto:nareshmurugadass71@gmail.com')}>
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all group-hover:scale-110" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>
-                <MailOutlined className="text-lg" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold" style={{ color: "var(--text-dim)" }}>Email</p>
-                <p className="text-sm font-bold transition-colors group-hover:text-violet-500" style={{ color: "var(--section-text-h)" }}>
-                  nareshmurugadass71@gmail.com
-                </p>
-              </div>
-            </div>
+            <p
+              className="mb-4 text-sm leading-6"
+              style={{ color: "var(--section-text-p)" }}
+            >
+              Have a project or opportunity in mind? Let's connect.
+            </p>
 
-            {/* Social Icons */}
-            <div className="flex gap-3 mt-6">
-              {[
-                { icon: <GithubOutlined />, url: "https://github.com/Nareshkumar23-fd", label: "GitHub" },
-                { icon: <LinkedinOutlined />, url: "https://linkedin.com/in/nareshpm", label: "LinkedIn" },
-                { icon: <InstagramOutlined />, url: "https://instagram.com/", label: "Instagram" },
-                
-              ].map((social, index) => (
-                <motion.a
-                  key={index}
+            <a
+              href="mailto:nareshmurugadass71@gmail.com"
+              className="group inline-flex max-w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
+              style={{
+                color: "var(--color-primary)",
+                borderColor: "var(--border-default)",
+                backgroundColor: "var(--section-card-bg)",
+              }}
+            >
+              <MailOutlined />
+              <span className="break-all">Email me</span>
+            </a>
+
+            <div className="mt-5 flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-lg"
-                  style={{ 
-                    background: "var(--section-card-bg)",
-                    border: "1px solid var(--border-default)",
-                    color: "var(--section-text-h)"
-                  }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.color = "var(--color-primary)";
-                    e.currentTarget.style.borderColor = "var(--color-primary)";
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.color = "var(--section-text-h)";
-                    e.currentTarget.style.borderColor = "var(--border-default)";
-                  }}
                   aria-label={social.label}
+                  title={social.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border transition-all duration-200 hover:-translate-y-1"
+                  style={{
+                    color: "var(--section-text-h)",
+                    borderColor: "var(--border-default)",
+                    backgroundColor: "var(--section-card-bg)",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color =
+                      "var(--color-primary)";
+                    e.currentTarget.style.borderColor =
+                      "var(--color-primary)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color =
+                      "var(--section-text-h)";
+                    e.currentTarget.style.borderColor =
+                      "var(--border-default)";
+                  }}
                 >
                   {social.icon}
-                </motion.a>
+                </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* BOTTOM BAR */}
-        <div className="mt-14 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 border-t" style={{ borderColor: "var(--border-default)" }}>
-          <p className="text-sm font-semibold" style={{ color: "var(--text-dim)" }}>
-            © {new Date().getFullYear()} <span style={{ color: "var(--color-primary)" }}>Naresh.dev</span> — All rights reserved
-          </p>
 
-          <div className="flex items-center gap-4 text-sm font-semibold" style={{ color: "var(--text-dim)" }}>
-            <span>Built with using</span>
-            <span className="flex items-center gap-2">
-              <span className="text-xs px-2 py-1 rounded-md" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>React</span>
-              <span className="text-xs px-2 py-1 rounded-md" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>Tailwind</span>
-              <span className="text-xs px-2 py-1 rounded-md" style={{ background: "var(--color-primary-10)", color: "var(--color-primary)" }}>Framer</span>
-            </span>
-          </div>
-        </div>
       </div>
     </footer>
   );

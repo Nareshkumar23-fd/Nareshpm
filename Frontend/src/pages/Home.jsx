@@ -45,7 +45,7 @@ const Home = () => {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute top-1/4 right-1/3 w-96 h-96 bg-violet-600 rounded-full blur-3xl opacity-20"
+          className="absolute top-1/4 right-1/3 w-96 h-96   rounded-full blur-3xl opacity-20"
         />
         <motion.div
           animate={{
@@ -124,9 +124,9 @@ const Home = () => {
               >
                 NareshPM
               </motion.h1>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] text-white">
+              {/* <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[1.1] text-white">
                 Murugadass
-              </h1>
+              </h1> */}
             </motion.div>
 
             {/* Role - Clean Badge Style */}

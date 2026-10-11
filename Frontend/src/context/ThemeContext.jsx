@@ -1,52 +1,39 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 import { ConfigProvider, theme } from "antd";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext({ darkMode: true });
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem("theme") === "dark";
-  });
-
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [darkMode]);
-
-  const toggleTheme = () => setDarkMode((prev) => !prev);
+    document.documentElement.classList.add("dark");
+    localStorage.setItem("theme", "dark");
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
+    <ThemeContext.Provider value={{ darkMode: true }}>
       <ConfigProvider
         theme={{
-          algorithm: darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm,
+          algorithm: theme.darkAlgorithm,
           token: {
-            // Unify brand color across all Antd components
             colorPrimary: '#7c3aed',
             fontFamily: '"Outfit", sans-serif',
-            // Force core background colors to match our exact variables
-            colorBgBase: darkMode ? '#0f0f14' : '#ffffff',
-            colorBgContainer: darkMode ? '#1a1728' : '#ffffff',
-            colorBgElevated: darkMode ? '#211e35' : '#ffffff',
-            colorBorder: darkMode ? 'rgba(124, 58, 237, 0.18)' : '#e4daff',
-            colorTextBase: darkMode ? '#f0eeff' : '#1e0a3c',
+            colorBgBase: '#0f0f14',
+            colorBgContainer: '#1a1728',
+            colorBgElevated: '#211e35',
+            colorBorder: 'rgba(124, 58, 237, 0.18)',
+            colorTextBase: '#f0eeff',
           },
           components: {
             Modal: {
-              contentBg: darkMode ? '#1a1728' : '#ffffff',
-              headerBg: darkMode ? '#1a1728' : '#ffffff',
+              contentBg: '#1a1728',
+              headerBg: '#1a1728',
             },
             Input: {
-              colorBgContainer: darkMode ? '#1e1b2e' : '#f9f7ff',
+              colorBgContainer: '#1e1b2e',
             },
             Select: {
-              colorBgContainer: darkMode ? '#1e1b2e' : '#f9f7ff',
-              colorBgElevated: darkMode ? '#211e35' : '#ffffff',
+              colorBgContainer: '#1e1b2e',
+              colorBgElevated: '#211e35',
             }
           }
         }}
