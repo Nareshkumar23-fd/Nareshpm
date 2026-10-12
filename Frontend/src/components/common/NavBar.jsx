@@ -71,21 +71,54 @@ const NavBar = () => {
   // SMOOTH SCROLL
   // =========================================
 
+
   const handleNavigation = (event, id) => {
     event.preventDefault();
 
-    const section = document.getElementById(id);
-    if (!section) return;
+    const scrollToSection = () => {
+      const section = document.getElementById(id);
 
-    setActiveSection(id);
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!section) {
+        console.warn(`Section with id "${id}" was not found.`);
+        return;
+      }
 
-    // Close mobile drawer
-    setOpen(false);
+      // Get the actual fixed navbar height
+      const navbar = document.querySelector("nav");
+      const navbarHeight = navbar?.getBoundingClientRect().height ?? 84;
 
-    // Update URL hash without page navigation
+      // Calculate the correct scroll position
+      const sectionTop =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        navbarHeight -
+        12;
+
+      window.scrollTo({
+        top: Math.max(0, sectionTop),
+        behavior: "smooth",
+      });
+
+      setActiveSection(id);
+    };
+
+    // Update the URL without reloading the page
     window.history.replaceState(null, "", `#${id}`);
+
+    if (open) {
+      // Close the mobile drawer before scrolling
+      setOpen(false);
+
+      // Allow the drawer to start closing before scrolling
+      window.setTimeout(() => {
+        requestAnimationFrame(scrollToSection);
+      }, 300);
+    } else {
+      // Desktop navigation
+      scrollToSection();
+    }
   };
+
 
   // =========================================
   // NAVBAR STYLE CHANGE ON SCROLL
@@ -155,9 +188,8 @@ const NavBar = () => {
         }}
       >
         <div
-          className={`w-full px-5 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-[72px]" : "h-[84px]"
-          }`}
+          className={`w-full px-5 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-[72px]" : "h-[84px]"
+            }`}
         >
           {/* LOGO */}
           <a
