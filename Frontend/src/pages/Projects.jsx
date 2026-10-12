@@ -36,6 +36,7 @@ const projects = [
       "Developed responsive layouts with Tailwind CSS.",
     ],
     tech: ["React", "Tailwind CSS", "Framer Motion"],
+    link: "https://nareshpm.vercel.app",
     img: assets.portfolio,
   },
   {
@@ -61,6 +62,7 @@ const projects = [
       "Developed a responsive React interface for messaging.",
     ],
     tech: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
+    link: "https://mywebchatapp.vercel.app",
     img: assets.chat,
   },
   {
@@ -74,6 +76,7 @@ const projects = [
     ],
     tech: ["React", "Node.js", "Express", "JWT", "MongoDB"],
     img: assets.panel,
+    link: "https://clearviewtraders.vercel.app",
   },
 ];
 
@@ -238,11 +241,10 @@ const Projects = () => {
                     background: isActive
                       ? "var(--section-card-bg)"
                       : "transparent",
-                    border: `1px solid ${
-                      isActive
-                        ? "var(--color-primary)"
-                        : "transparent"
-                    }`,
+                    border: `1px solid ${isActive
+                      ? "var(--color-primary)"
+                      : "transparent"
+                      }`,
                     boxShadow: isActive
                       ? "0 10px 30px -12px rgba(124,58,237,0.35)"
                       : "none",
@@ -462,11 +464,10 @@ const Projects = () => {
                       onClick={() => setActive(idx)}
                       aria-label={`View project ${idx + 1}: ${item.title}`}
                       aria-current={idx === active ? "true" : undefined}
-                      className={`transition-all duration-300 rounded-full cursor-pointer ${
-                        idx === active
-                          ? "w-7 sm:w-9 h-1.5 sm:h-2"
-                          : "w-1.5 sm:w-2 h-1.5 sm:h-2 opacity-40 hover:opacity-80"
-                      }`}
+                      className={`transition-all duration-300 rounded-full cursor-pointer ${idx === active
+                        ? "w-7 sm:w-9 h-1.5 sm:h-2"
+                        : "w-1.5 sm:w-2 h-1.5 sm:h-2 opacity-40 hover:opacity-80"
+                        }`}
                       style={{
                         background:
                           idx === active
